@@ -36,6 +36,26 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun themVatTu_2346() {
+        fun themVatTu_2346() {
+            val ten = binding.edtTenVatTu.text.toString().chuanHoaTen_2346()
+            val tonDau = binding.edtTonDau.text.toString().trim().toIntOrNull() ?: return
+
+            soThuTu++
+            val vatTu = VatTu(
+                maVatTu_2346 = QuyTacVatTu_2346.taoMaVatTu_2346(soThuTu),
+                tenVatTu_2346 = ten,
+                tonDau_2346 = tonDau,
+                tenVietTat_2346 = ten.vietTatTen_2346(),
+                nhomTonDau_2346 = QuyTacVatTu_2346.phanLoai_2346(tonDau)
+            )
+
+            danhSach.add(vatTu)
+            adapter.notifyItemInserted(danhSach.lastIndex)
+            binding.edtTenVatTu.text.clear()
+            binding.edtTonDau.text.clear()
+            binding.edtTenVatTu.error = null
+            binding.edtTonDau.error = null
+        }
     }
 
     private fun chonVatTu(maVatTu: String) {
